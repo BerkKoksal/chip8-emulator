@@ -70,10 +70,25 @@ void Chip8::executeInstruction(const uint16_t opcode){
             }
             break;
         }
-        case 0x4:
+        case 0x4:{
+            const uint8_t registerIndex = (opcode >> 8) & 0xF;
+            const uint8_t value = opcode & 0xFF;
+            if(V[registerIndex] != value){
+                PC += 2;
+            }
             break;
-        case 0x5:
+        }
+        case 0x5:{
+            if ((opcode & 0xF) != 0x0){
+                throw std::runtime_error("Unknown 8XYN instruction");
+            }
+            const uint8_t registerIndexX = (opcode >> 8) & 0xF;
+            const uint8_t registerIndexY = (opcode >> 4) & 0xF;
+            if(V[registerIndexX] == V[registerIndexY]){
+                PC += 2;
+            }
             break;
+        }
         case 0x6:{
             const uint8_t registerIndex = (opcode >> 8) & 0xF;
             const uint8_t value = opcode & 0xFF;
@@ -86,10 +101,108 @@ void Chip8::executeInstruction(const uint16_t opcode){
             V[registerIndex] += value;
             break;
         }
-        case 0x8:
+        case 0x8:{
+            const uint8_t registerIndexX = (opcode >> 8) & 0xF;
+            const uint8_t registerIndexY = (opcode >> 4) & 0xF;
+
+            switch((opcode & 0xF)){
+                case 0x0:{
+                    V[registerIndexX] = V[registerIndexY];
+                    break;
+                }
+                case 0x1:{
+                    V[registerIndexX] = V[registerIndexX] | V[registerIndexY];
+                    break;
+                }
+                case 0x2:{
+                    V[registerIndexX] = V[registerIndexX] & V[registerIndexY];
+                    break;
+                }
+                case 0x3:{
+                    V[registerIndexX] = V[registerIndexX] ^ V[registerIndexY];
+                    break;
+                }
+                case 0x4:{
+                    uint16_t sum = V[registerIndexX] + V[registerIndexY];
+                    const bool carry = sum >> 8;
+                    
+                    V[registerIndexX] = sum & 0xFF;
+                    if(carry){
+                        V[0xF] = 0x1;
+                    }
+                    else{
+                        V[0xF] = 0x0;
+                    }
+                    break;
+                }
+                case 0x5:{
+                    uint16_t difference = V[registerIndexX] - V[registerIndexY];
+                    const bool notBorrow = V[registerIndexX] >= V[registerIndexY];
+
+                    V[registerIndexX] = (difference & 0xFF);
+
+                    if(notBorrow){
+                        V[0xF]= 0x1;
+                    }
+                    else{
+                        V[0xF] = 0x0;
+                    }
+                    break;
+                }
+                case 0x6:{
+                    const uint8_t xValue = V[registerIndexX];
+                    V[registerIndexX] = xValue >> 1;
+                    
+                    if((xValue & 0x1) == 1){
+                        V[0xF] = 0x1;
+                    }
+                    else{
+                        V[0xF] = 0x0;
+                    }
+                    break;
+                }
+                case 0x7:{
+                    const uint8_t yValue = V[registerIndexY];
+                    const uint8_t xValue = V[registerIndexX];
+
+                    V[registerIndexX] = (yValue - xValue);
+                    if(yValue >= xValue){
+                        V[0xF]= 0x1;
+                    }
+                    else{
+                        V[0xF] = 0x0;
+                    }
+                    break;
+                }
+                case 0xE:{
+                    const uint8_t xValue = V[registerIndexX];
+                    V[registerIndexX] = xValue << 1;
+                    if( (xValue >> 7) == 1){
+                        V[0xF] = 0x1;
+                    }
+                    else{
+                        V[0xF] = 0x0;
+                    }
+                    break;
+                }
+                default:{
+                    throw std::runtime_error("Unknown 8XYN instruction");
+                }
+            }
             break;
-        case 0x9:
+        }
+        case 0x9:{
+            if ((opcode & 0xF) != 0x0){
+                throw std::runtime_error("Unknown 8XYN instruction");
+            }
+            
+            const uint8_t registerIndexX = (opcode >> 8) & 0xF;
+            const uint8_t registerIndexY = (opcode >> 4) & 0xF;
+            if(V[registerIndexX] != V[registerIndexY]){
+                PC += 2;
+            }
             break;
+        }
         case 0xA:{
             const uint16_t address = opcode & 0xFFF;
             VI = address;
