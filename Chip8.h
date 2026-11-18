@@ -24,4 +24,5 @@ class Chip8{
     public:
         bool loadIntoMem(const std::string &fileName);
         uint16_t fetchNextInstruction();
+        void executeInstruction(const uint16_t opcode);
 };

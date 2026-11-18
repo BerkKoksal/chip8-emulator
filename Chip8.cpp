@@ -48,3 +48,64 @@ uint16_t Chip8::fetchNextInstruction(){
 
     return instruction;
 }
+
+void Chip8::executeInstruction(const uint16_t opcode){
+    
+    //The first nibble 
+    switch(opcode >> 12){
+        case 0x0:
+            break;
+        case 0x1:{
+            const uint16_t address = opcode & 0xFFF;
+            PC = address;
+            break;
+        }
+        case 0x2:
+            break;
+        case 0x3:{
+            const uint8_t registerIndex = (opcode >> 8) & 0xF;
+            const uint8_t value = opcode & 0xFF;
+            if(V[registerIndex] == value){
+                PC += 2;
+            }
+            break;
+        }
+        case 0x4:
+            break;
+        case 0x5:
+            break;
+        case 0x6:{
+            const uint8_t registerIndex = (opcode >> 8) & 0xF;
+            const uint8_t value = opcode & 0xFF;
+            V[registerIndex] = value;
+            break;
+        }
+        case 0x7:{
+            const uint8_t registerIndex = (opcode >> 8) & 0xF;
+            const uint8_t value = opcode & 0xFF;
+            V[registerIndex] += value;
+            break;
+        }
+        case 0x8:
+            break;
+        case 0x9:
+            break;
+        case 0xA:{
+            const uint16_t address = opcode & 0xFFF;
+            VI = address;
+            break;
+        }
+        case 0xB:
+            break;
+        case 0xC:
+            break;
+        case 0xD:
+            break;
+        case 0xE: 
+            break;
+        case 0xF:
+            break;
+        default:
+            throw std::runtime_error("Unknown CHIP-8 opcode");
+    }
+}
