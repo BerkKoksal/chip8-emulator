@@ -14,6 +14,9 @@ class Chip8{
 
         std::array<std::array<uint8_t, 64>, 32> display{}; //2D aray for now
 
+        std::array<uint16_t, 16>stack{}; //A Chip8 interpreter traditionally only supports up to 16 subroutines
+        uint8_t SP{}; //stack pointer
+
         //timers
         uint8_t delayTimer{};
         uint8_t soundTimer{};

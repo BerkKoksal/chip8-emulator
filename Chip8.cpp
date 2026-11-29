@@ -1,6 +1,8 @@
 #include "Chip8.h"
 #include <fstream>
 #include <stdexcept>
+#include <ctime>
+#include <cstdlib>
 
 bool Chip8::loadIntoMem(const std::string &fileName){
     //open file
@@ -63,15 +65,44 @@ void Chip8::executeInstruction(const uint16_t opcode){
     
     //The first nibble 
     switch(opcode >> 12){
-        case 0x0:
+        case 0x0:{
+            switch(opcode & 0xFFF){
+                case 0x0E0:{
+                    break;
+                }
+                case 0x0EE:{
+                    if(SP == 0){
+                        throw std::runtime_error("Tried to return from non-existing subroutine");
+                    }
+                    else{
+                        SP -= 1;
+                        PC = stack[SP];
+                    }
+                    break;
+                }
+                default:{
+                    throw std::runtime_error("Unknown 0 instruction");
+                }
+            }
             break;
+        }
         case 0x1:{
             const uint16_t address = opcode & 0xFFF;
             PC = address;
             break;
         }
-        case 0x2:
-            break;
+            case 0x2:{
+                const uint16_t address = opcode & 0xFFF;
+                if (SP <= 15){
+                    stack[SP] = PC;
+                    SP += 1;
+                    PC = address;
+                }
+                else{
+                    throw std::runtime_error("Exceeded maximum subroutine layers (16)");
+                }
+                break;
+            }
         case 0x3:{
             const uint8_t registerIndex = (opcode >> 8) & 0xF;
             const uint8_t value = opcode & 0xFF;
@@ -90,7 +121,7 @@ void Chip8::executeInstruction(const uint16_t opcode){
         }
         case 0x5:{
             if ((opcode & 0xF) != 0x0){
-                throw std::runtime_error("Unknown 8XYN instruction");
+                throw std::runtime_error("Unknown 5XY0 instruction");
             }
             const uint8_t registerIndexX = (opcode >> 8) & 0xF;
             const uint8_t registerIndexY = (opcode >> 4) & 0xF;
@@ -203,7 +234,7 @@ void Chip8::executeInstruction(const uint16_t opcode){
         }
         case 0x9:{
             if ((opcode & 0xF) != 0x0){
-                throw std::runtime_error("Unknown 8XYN instruction");
+                throw std::runtime_error("Unknown 9XY0 instruction");
             }
 
             const uint8_t registerIndexX = (opcode >> 8) & 0xF;
@@ -218,10 +249,19 @@ void Chip8::executeInstruction(const uint16_t opcode){
             VI = address;
             break;
         }
-        case 0xB:
+        case 0xB:{
+            uint16_t value = opcode & 0xFFF;
+            uint16_t counter = value + V[0];
+            PC = counter;
             break;
-        case 0xC:
+        }
+        case 0xC:{
+            const uint8_t registerIndex = (opcode >> 8) & 0xF;
+            const uint8_t value = (opcode & 0xFF);
+            int randomNum = std::rand() % 256;
+            V[registerIndex] = randomNum & value;
             break;
+            }
         case 0xD:
             break;
         case 0xE: 
