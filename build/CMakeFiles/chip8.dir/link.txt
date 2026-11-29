@@ -1,0 +1,2 @@
+/usr/bin/ar qc libchip8.a CMakeFiles/chip8.dir/Chip8.cpp.o
+/usr/bin/ranlib libchip8.a

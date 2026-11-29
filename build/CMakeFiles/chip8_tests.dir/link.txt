@@ -1,0 +1,1 @@
+/usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/chip8_tests.dir/tests/test_cpu.cpp.o -o chip8_tests  libchip8.a

@@ -25,4 +25,6 @@ class Chip8{
         bool loadIntoMem(const std::string &fileName);
         uint16_t fetchNextInstruction();
         void executeInstruction(const uint16_t opcode);
+
+        uint8_t getRegisterValue(uint8_t registerIndex) const;
 };

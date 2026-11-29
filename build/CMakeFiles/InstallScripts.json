@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/berk/git/low-lvl/chip8-emulator/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

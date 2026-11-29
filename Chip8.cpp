@@ -49,6 +49,16 @@ uint16_t Chip8::fetchNextInstruction(){
     return instruction;
 }
 
+uint8_t Chip8::getRegisterValue(const uint8_t registerIndex) const{
+    //Check if valid value
+    if(registerIndex > 0xF){
+        throw std::out_of_range("Invalid Index Number");
+    }
+    return V[registerIndex];
+}
+
+
+
 void Chip8::executeInstruction(const uint16_t opcode){
     
     //The first nibble 
@@ -195,7 +205,7 @@ void Chip8::executeInstruction(const uint16_t opcode){
             if ((opcode & 0xF) != 0x0){
                 throw std::runtime_error("Unknown 8XYN instruction");
             }
-            
+
             const uint8_t registerIndexX = (opcode >> 8) & 0xF;
             const uint8_t registerIndexY = (opcode >> 4) & 0xF;
             if(V[registerIndexX] != V[registerIndexY]){
