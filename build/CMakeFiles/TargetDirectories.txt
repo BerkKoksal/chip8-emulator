@@ -1,4 +1,0 @@
-/Users/berk/git/low-lvl/chip8-emulator/build/CMakeFiles/chip8.dir
-/Users/berk/git/low-lvl/chip8-emulator/build/CMakeFiles/chip8_tests.dir
-/Users/berk/git/low-lvl/chip8-emulator/build/CMakeFiles/edit_cache.dir
-/Users/berk/git/low-lvl/chip8-emulator/build/CMakeFiles/rebuild_cache.dir
