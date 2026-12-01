@@ -3,7 +3,7 @@ project(Chip8 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 
 
-add_library(chip8 Chip8.cpp)
+add_library(chip8 Chip8.cpp Display.cpp)
 target_include_directories(chip8 PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 

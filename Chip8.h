@@ -3,6 +3,7 @@
 #include <array>
 #include <cstdint>
 #include <string>
+#include "Display.h"
 
 class Chip8{
     private:
@@ -12,10 +13,10 @@ class Chip8{
         std::array<uint8_t, 16> V{}; //16 general purpose registers
         uint16_t VI{}; //index register
 
-        std::array<std::array<uint8_t, 64>, 32> display{}; //2D aray for now
-
         std::array<uint16_t, 16>stack{}; //A Chip8 interpreter traditionally only supports up to 16 subroutines
         uint8_t SP{}; //stack pointer
+
+        Display display;
 
         //timers
         uint8_t delayTimer{};

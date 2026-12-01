@@ -59,8 +59,6 @@ uint8_t Chip8::getRegisterValue(const uint8_t registerIndex) const{
     return V[registerIndex];
 }
 
-
-
 void Chip8::executeInstruction(const uint16_t opcode){
     
     //The first nibble 
@@ -68,6 +66,7 @@ void Chip8::executeInstruction(const uint16_t opcode){
         case 0x0:{
             switch(opcode & 0xFFF){
                 case 0x0E0:{
+                    display.clearDisplay();
                     break;
                 }
                 case 0x0EE:{
@@ -262,8 +261,25 @@ void Chip8::executeInstruction(const uint16_t opcode){
             V[registerIndex] = randomNum & value;
             break;
             }
-        case 0xD:
+        case 0xD:{
+            const uint8_t registerIndexX = (opcode >> 8) & 0xF;
+            const uint8_t registerIndexY = (opcode >> 4) & 0xF;
+            const uint8_t numOfBytes = opcode & 0xF;
+
+            uint8_t col = V[registerIndexX] % Display::WIDTH;
+            bool hasCollision = false;
+            if(VI + numOfBytes > 0x1000){
+                    throw std::out_of_range("Invalid memory for sprite");
+            }
+            for(std::size_t i = 0; i < numOfBytes; i++){
+                uint8_t row = (V[registerIndexY] + i) % Display::HEIGHT;
+                uint8_t data = memory[VI + i];
+                hasCollision = display.setBytePixel(data, row, col) || hasCollision;
+            }
+            V[0xF] = hasCollision;
+
             break;
+        }
         case 0xE: 
             break;
         case 0xF:

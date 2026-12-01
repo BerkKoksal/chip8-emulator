@@ -9,5 +9,5 @@ int main(){
     assert(chip8.getRegisterValue(0xC) == 0x12);
     std::cout << "Instruction 6XNN: PASSED\n";
 
-
+    
 }
